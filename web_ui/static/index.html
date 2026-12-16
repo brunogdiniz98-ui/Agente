@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Copiloto Industrial — Multiagente ADK</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body class="pagina">
+  <header class="cabecalho">
+    <div class="cabecalho__conteudo">
+      <div class="cabecalho__identidade">
+        <span class="cabecalho__selo" aria-hidden="true">ADK</span>
+        <div>
+          <h1 class="cabecalho__titulo">Copiloto Industrial</h1>
+          <p class="cabecalho__subtitulo">Orquestração de Metrologia, Qualidade e Manutenção</p>
+        </div>
+      </div>
+
+      <ul class="especialistas" aria-label="Especialistas ativos">
+        <li class="especialistas__item especialistas__item--metrologia">Metrologia</li>
+        <li class="especialistas__item especialistas__item--qualidade">Qualidade</li>
+        <li class="especialistas__item especialistas__item--manutencao">Manutenção</li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="painel" id="painel-principal">
+    <aside class="barra-lateral" aria-label="Atalhos operacionais">
+      <section class="cartao">
+        <h2 class="cartao__titulo">Consultas rápidas</h2>
+        <p class="cartao__descricao">Clique para preencher uma verificação técnica:</p>
+
+        <div class="atalhos">
+          <button
+            type="button"
+            class="atalhos__botao"
+            data-prompt="Medi 25.04 mm em um eixo nominal 25.00 mm com tolerância +0.03 mm e -0.02 mm. Está aprovado?"
+          >
+            Validar tolerância dimensional
+          </button>
+          <button
+            type="button"
+            class="atalhos__botao"
+            data-prompt="Produzimos 600 peças no turno e 9 foram refugadas. Como está a taxa de refugo frente à meta de 2%?"
+          >
+            Calcular taxa de refugo
+          </button>
+          <button
+            type="button"
+            class="atalhos__botao"
+            data-prompt="Quais pontos de checagem pré-operação devo validar após troca de lâmina e setup inicial?"
+          >
+            Check de setup e lâmina
+          </button>
+        </div>
+      </section>
+
+      <section class="cartao cartao--status">
+        <h2 class="cartao__titulo">Conexão</h2>
+        <p class="status-conexao" id="status-conexao" role="status">
+          <span class="status-conexao__indicador status-conexao__indicador--ativo" aria-hidden="true"></span>
+          Pronto na porta 8080
+        </p>
+      </section>
+    </aside>
+
+    <section class="conversa" aria-label="Área de diálogo com o copiloto">
+      <div class="conversa__historico" id="historico-mensagens" aria-live="polite">
+        <article class="mensagem mensagem--agente">
+          <header class="mensagem__topo">
+            <span class="mensagem__autor">copiloto_industrial</span>
+            <span class="mensagem__etiqueta">Orquestrador</span>
+          </header>
+          <p class="mensagem__texto">
+            Pronto para apoiar em metrologia dimensional, controle de qualidade, setup e manutenção industrial.
+            Envie suas medições, dados de lote ou dúvida técnica.
+          </p>
+        </article>
+      </div>
+
+      <form class="formulario-envio" id="formulario-chat">
+        <label class="formulario-envio__rotulo" for="campo-mensagem">Mensagem técnica</label>
+        <div class="formulario-envio__grupo">
+          <textarea
+            class="formulario-envio__campo"
+            id="campo-mensagem"
+            name="mensagem"
+            rows="2"
+            placeholder="Ex.: Lote de 500 peças, 12 refugadas; peça em 18.04 mm (nominal 18.00 +0.03/-0.03)..."
+            required
+          ></textarea>
+          <button class="formulario-envio__botao" id="botao-enviar" type="submit">
+            Enviar
+          </button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
